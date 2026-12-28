@@ -174,6 +174,16 @@ table.pt{width:100%;border-collapse:collapse;font-size:14px}table.pt th{text-ali
 .prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.prs button{border:2px solid #9fbdbb;background:#fff;color:var(--ink);border-radius:11px;min-height:62px;padding:8px 10px;font:500 14px/1.35 Rubik}.prs b{display:block;font-size:16px}.prs button:hover{border-color:var(--turq)}
 .orow{margin-top:7px}.pr i{width:20px}
 @media(max-width:600px){.rh h2 small{display:block;margin:0}.mr span{flex:1 0 100%}.mr button{flex:1 1 auto;padding:6px 8px}}
+#pet{cursor:pointer;outline:none}#pet:focus-visible rect{stroke:#fff;stroke-width:4;stroke-dasharray:10 7}
+#pet{animation:roam 7s linear infinite}.trn{transform-box:view-box;transform-origin:110px 0;animation:trn 7s linear infinite}.jmp{animation:jmp .7s infinite}.shd{transform-box:fill-box;transform-origin:center;animation:shd .7s infinite}
+.fa{animation:fr .35s step-end infinite}.fb{animation:fr .35s step-end -.175s infinite}
+#pet .dn,#pet.bel .up{visibility:hidden}#pet.bel .dn{visibility:visible}#pet.bel,#pet.bel .trn{animation-play-state:paused}
+@keyframes roam{0%,100%{transform:translateX(0)}50%{transform:translateX(350px)}}
+@keyframes trn{0%,49.9%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@keyframes jmp{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-62px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}}
+@keyframes shd{50%{transform:scale(.66)}}@keyframes fr{0%{opacity:1}50%{opacity:0}}
+.hf{animation:hf 1.2s ease-out forwards}@keyframes hf{to{transform:translateY(-85px) scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fb{display:none}}
 </style>
 </head>
 <body>
@@ -313,6 +323,8 @@ const SFX={
 const LP={o:'#d4843f',e:'#f0b48a',w:'#f6ecdc',k:'#141414',p:'#ef7d9a',t:'#ff3d8b'};
 const LT=["...............o...o..","..............oeo.oeo.","..............oeoooeo.","..............ooooooo.","..............okwwwko.","..............owwwwwwk","o.............owwwwww.","oo...........tkkwwpw..",".oo.ooooooooookkwwww..","..oooooooooooowwww....","...ooooooooooowwww....","...oooowwwwwwwwww.....","...owwwwwwwwwwwwo.....","...ow.wo.....ow.wo....","...ww.ww.....ww.ww....","...ww.ww.....ww.ww...."];
 const LBEL=["....ww.ww...ww.ww.....","....ww.ww...ww.ww.....","..owwwwwwwwwwwwwwwo...","o.owwwwwwwwwwwwwwwooo.","oooooowwwwwwwwwwooowwk",".oooooooooooooooooopw.","................oeo.oe",".................o...o"];
+const LB=["....ow.......ow.ow....","....ww.ww....ww..ww...","....ww..ww..ww....ww.."];
+const LBEL2=["...ww.ww.....ww.ww....","....ww.ww...ww.ww....."].concat(LBEL.slice(2));
 const px=(g,s,flip)=>g.map((r,y)=>[...r].map((c,x)=>LP[c]?`<rect x="${(flip?r.length-1-x:x)*s}" y="${y*s}" width="${s+.4}" height="${s+.4}" fill="${LP[c]}"/>`:'').join('')).join('');
 const lukaSvg=(flip,st)=>`<svg viewBox="0 0 110 80" style="${st||''}" role="img" aria-label="לוקה">${px(LT,5,flip)}</svg>`;
 const faceSvg=`<svg viewBox="0 0 48 54" role="img" aria-label="לוקה">${px(LT.slice(0,9).map((r,y)=>y>6?'oo'+r.slice(16):r.slice(14)),6,true)}</svg>`;
@@ -618,13 +630,17 @@ function doorUI(){const r=S.run,ps=ROOMS[r.room].p,n=ps.filter(p=>!done(p)).leng
   $$('.kp button').forEach(b=>b.onclick=()=>press(b.dataset.n))}
 /* ================= סוף ================= */
 function finish(){const r=S.run;r.end=Date.now();if(!r.single)S.done=1;persistS();playSong('win');top1();const min=Math.max(1,Math.round((r.end-r.start)/60000)),tr=Object.keys(r.treats).length,L=r.single?ROOMS[r.room].p:PZ,hard=L.filter(p=>(r.tries[p]||0)>=2);let pets=0;
-  view.innerHTML=`<div class="ttl"><svg viewBox="0 0 900 400" role="img" aria-label="לוקה על הגב בדשא, בחוץ"><rect width="900" height="400" fill="#ffb27a"/><circle cx="700" cy="215" r="80" fill="#fff0b8"/><path d="M0 235q220-90 470-20t430-30v215H0z" fill="#3f9a5b"/><path d="M0 285q300-50 900 10v105H0z" fill="#2c7a45"/><path d="M60 105h210v185H60z" fill="#17616c"/><path d="M45 105h240L250 70H80z" fill="#0c3640"/><path d="M140 185h60v105h-60z" fill="#ffe9a8"/><path d="M85 130h45v35H85zM215 130h38v35h-38z" fill="#ffe9a8"/><g id="pet" tabindex="0" role="button" aria-label="לגרד ללוקה בבטן" transform="translate(405 262)" style="cursor:pointer">${px(LBEL,10)}</g>${[350,650,690,780,330].map((x,i)=>`<g transform="translate(${x} ${340-i*9})"><path d="M0 0v20" stroke="#1d5c31" stroke-width="3"/><circle r="8" fill="#ffd45c"/><circle r="3" fill="#d8374a"/></g>`).join('')}</svg>
-  <h1>${esc(S.name)}, לוקה בחוץ!</h1><p id="pt">בלי שמפו, בלי מנעולים, עם הרבה דשא. לחצו על לוקה, מגיע לה גירוד בבטן.</p></div>
+  view.innerHTML=`<div class="ttl"><svg viewBox="0 0 900 400" role="img" aria-label="לוקה על הגב בדשא, בחוץ"><rect width="900" height="400" fill="#ffb27a"/><circle cx="700" cy="215" r="80" fill="#fff0b8"/><path d="M0 235q220-90 470-20t430-30v215H0z" fill="#3f9a5b"/><path d="M0 285q300-50 900 10v105H0z" fill="#2c7a45"/><path d="M60 105h210v185H60z" fill="#17616c"/><path d="M45 105h240L250 70H80z" fill="#0c3640"/><path d="M140 185h60v105h-60z" fill="#ffe9a8"/><path d="M85 130h45v35H85zM215 130h38v35h-38z" fill="#ffe9a8"/>${[350,650,690,780,330].map((x,i)=>`<g transform="translate(${x} ${340-i*9})"><path d="M0 0v20" stroke="#1d5c31" stroke-width="3"/><circle r="8" fill="#ffd45c"/><circle r="3" fill="#d8374a"/></g>`).join('')}
+  <g transform="translate(300 342)"><g id="pet" class="joy" tabindex="0" role="button" aria-label="לגעת בלוקה"><g class="up"><ellipse class="shd" cx="110" cy="2" rx="86" ry="9" fill="#0f3d22" opacity=".35"/><g class="jmp"><g class="trn"><g transform="translate(0 -160)"><g class="fa">${px(LT,10)}</g><g class="fb">${px(LT.slice(0,13).concat(LB),10)}</g></g></g></g></g>
+  <g class="dn"><g class="trn"><g transform="translate(0 -80)"><g class="fa">${px(LBEL,10)}</g><g class="fb">${px(LBEL2,10)}</g></g></g></g><g id="hrt"></g><rect x="-8" y="-200" width="236" height="215" fill="transparent"/></g></g></svg>
+  <h1>${esc(S.name)}, לוקה בחוץ!</h1><p id="pt">בלי שמפו, בלי מנעולים, עם הרבה דשא. לוקה קופצת משמחה. תנסו לגעת בה!</p></div>
   <div class="paper" style="margin-top:18px"><h2 style="margin-top:0">${L.length===21?'21':'שלושה'} מנעולים נפתחו. זה מה שכבר הוכחתם שאתם יודעים:</h2><ul class="sk">${L.map(p=>`<li>${SKILL[p]}</li>`).join('')}</ul>
   ${hard.length?`<p><b>והכי מרשים:</b> ${hard.map(p=>PN[p]).join(', ')}. זה לא נפתח בהתחלה, והמשכתם לנסות עד שכן. גם במבחן מותר לעצור, לחשוב ולנסות שוב.</p>`:'<p>כל מנעול נפתח כמעט מיד. זה לא מזל, זה חומר שיושב טוב.</p>'}
   <p class="mut">${min===1?'דקה אחת':min+' דקות'} במעבדה · ${r.single?`חדר אחד: ${ROOMS[r.room].n}`:tr===7?'כל שבעת החטיפים נמצאו':`${tr} מתוך 7 חטיפים נמצאו`}</p><div class="row"><button class="btn lamp" id="ag">כל שבעת החדרים, עם מספרים חדשים</button></div></div>${pickRooms()}`;wirePick();
   window.scrollTo(0,0);const P=['הרגל האחורית שלה בועטת באוויר.','"כן. שם. בדיוק שם."','לוקה בגן עדן.','"מי הכלבה הכי טובה בעולם? אני. ברור שאני."','לוקה מודיעה רשמית: אתם מוכנים למבחן.'];
-  const f=()=>{SFX.bark();$('#pt').textContent=P[pets++%P.length]};$('#pet').onclick=f;$('#pet').onkeydown=e=>{if(e.key==='Enter')f()};$('#ag').onclick=()=>{SFX.page();begin()}}
+  let up=0;const f=()=>{const g=$('#pet');if(!g.classList.contains('bel'))SFX.bark();else SFX.click();g.classList.replace('joy','bel');$('#pt').textContent=P[pets++%P.length];
+    const h=document.createElementNS('http://www.w3.org/2000/svg','path');h.setAttribute('d','M0 8C-22-8-12-24 0-13 12-24 22-8 0 8z');h.setAttribute('fill','#ff3d8b');const o=document.createElementNS('http://www.w3.org/2000/svg','g');o.setAttribute('transform',`translate(${R(40,170)} -92)`);h.setAttribute('class','hf');o.append(h);$('#hrt').append(o);setTimeout(()=>o.remove(),1300);
+    clearTimeout(up);up=setTimeout(()=>{const e=$('#pet');if(e){e.classList.replace('bel','joy');$('#pt').textContent='לוקה קמה, התנערה וחזרה לקפוץ. היא תשמח לעוד סיבוב.'}},5000)};$('#pet').onclick=f;$('#pet').onkeydown=e=>{if(e.key==='Enter')f()};$('#ag').onclick=()=>{SFX.page();begin()}}
 function help(){SFX.page();const back=$('#ov').classList.contains('on');if(back)return;$('#ov').innerHTML=`<div class="in"><div class="paper st"><div class="ohead"><h2>דף עזר</h2><button class="btn line" id="cl">סגירה</button></div>
  <table class="tb"><tr><th></th><th>מסה</th><th>משקל</th><th>נפח</th></tr><tr><td>מה זה</td><td>כמות החומר בגוף</td><td>כוח הכבידה על הגוף</td><td>המקום שגוף תופס</td></tr><tr><td>יחידות</td><td>מ״ג, גר׳, ק״ג, טונה</td><td>ניוטון</td><td>סמ״ק, מ״ל, ליטר, מ״ק</td></tr><tr><td>כלי</td><td>מאזני כפות</td><td>מד כוח</td><td>משורה, סרגל</td></tr></table>
  <h3>המרות</h3><p>גדולה לקטנה: <b>כופלים</b> ב־1,000. קטנה לגדולה: <b>מחלקים</b> ב־1,000.</p><ul><li>טונה, ק״ג, גר׳, מ״ג: כל צעד הוא 1,000.</li><li>1 ליטר = 1,000 מ״ל = 1,000 סמ״ק</li></ul>
