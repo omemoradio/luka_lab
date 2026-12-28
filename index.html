@@ -385,10 +385,11 @@ let lastNum=null;addEventListener('focusin',e=>{if(e.target.classList.contains('
 /* ================= מצב ================= */
 const S=Object.assign({name:'',sound:true,run:null},LS.get('briha_save',{}));
 const EVEN=(a,b)=>R(a,b)*2;
+const PASS='מוסטה',PC5=()=>[R(3,48)*100,'מ״ג','גר׳'];
 function newRun(){const jug=R(18,34)*10,bx=pick([[12,5,4],[10,6,3],[8,5,5],[15,4,3],[9,5,4],[20,6,2]]),cw=EVEN(17,24),fw=EVEN(13,18),fl=EVEN(5,8);
   return{room:0,solved:{},treats:{},hints:0,tries:{},hl:{},open:{},start:Date.now(),end:0,v:2,single:false,d:Array.from({length:21},()=>R(1,9)),
   m:R(243,689),jug:[jug,jug+R(210,480)],cyl:[cw,EVEN(7,15)],fl:[fw,fl,EVEN(6,13)],box:bx,
-  pc:[[R(11,79)/10,'ק״ג','גר׳'],[R(11,95)*10,'מ״ל','ליטר'],[R(2,9)/10,'ליטר','סמ״ק'],[R(12,79)*100,'ק״ג','טונה']],pcok:[0,0,0,0],mag:null,on:[],bd:null,lad:null,ord:null,ordN:[R(61,89)*10000,R(105,140)*10,R(15,19)/10,R(21,39)/10000],w:R(2,9)*6,box2:R(2,9)*6,gas:[R(62,95)/10,R(6,29)/10],sug:[R(15,32)*10,R(11,38)],fz:[R(310,480),R(3,9)/2],fon:[]}}
+  pc:[[R(11,79)/10,'ק״ג','גר׳'],[R(11,95)*10,'מ״ל','ליטר'],[R(2,9)/10,'ליטר','סמ״ק'],[R(12,79)*100,'ק״ג','טונה'],PC5()],pcok:[0,0,0,0,0],mag:null,on:[],bd:null,lad:null,ord:null,ordN:[R(61,89)*10000,R(105,140)*10,R(15,19)/10,R(21,39)/10000],w:R(2,9)*6,box2:R(2,9)*6,gas:[R(62,95)/10,R(6,29)/10],sug:[R(15,32)*10,R(11,38)],fz:[R(310,480),R(3,9)/2],fon:[]}}
 const persistS=()=>LS.set('briha_save',S);
 const COL=[['כחולה','#2f7fd6'],['אדומה','#d8374a'],['צהובה','#e0a313']];
 const ROOMS=[{n:'חדר החומר',t:'מהי מסה',song:'r1',p:['body','lad','unit']},{n:'חדר הכבידה',t:'מסה מול משקל',song:'r2',p:['mag','spring','fly']},{n:'חדר המאזניים',t:'מודדים מסה',song:'r1',p:['bal','jug','gas']},{n:'חדר הניסויים',t:'חוק שימור המסה',song:'r3',p:['lev','sugar','fizz']},{n:'חדר הכלים',t:'מהו נפח',song:'r1',p:['tools','pairs','fill']},{n:'חדר המים',t:'מודדים נפח',song:'r2',p:['cyl','float','box']},{n:'חדר הבקרה',t:'המרת יחידות',song:'r3',p:['ord','pc','plat']}];
@@ -485,7 +486,7 @@ const SC=[ROOM1,ROOM2,
 ()=>`<rect width="900" height="470" fill="#3b2a63"/>${tiles('#42306e')}<path d="M0 370h900v100H0z" fill="#22173f"/><path d="M0 370h900v7H0z" fill="#ffb84d"/>
  ${doorG(30,'#ff7aa8')}
  ${hs('ord','צג עם ארבע מסות',`<rect x="225" y="60" width="240" height="130" rx="10" fill="#d9dce6"/><rect x="237" y="72" width="216" height="106" rx="6" fill="#26304d"/>${[[44,'#d8374a'],[62,'#e0a313'],[80,'#2c9c57'],[98,'#2f7fd6']].map((b,i)=>`<rect x="${256+i*50}" y="${166-(done('ord')?b[0]:[80,44,98,62][i])*.85}" width="34" height="${(done('ord')?b[0]:[80,44,98,62][i])*.85}" rx="4" fill="${b[1]}"/>`).join('')}`,[218,52,254,146],done('ord'))}
- ${hs('pc','מחשב',`<path d="M500 176h196v18H500z" fill="#a8adbf"/><rect x="505" y="48" width="186" height="122" rx="8" fill="#d9dce6"/><rect x="517" y="60" width="162" height="96" rx="4" fill="#0c2a1a"/><g font-size="26" font-weight="700" fill="#7dffb0" text-anchor="middle">${[...'לוקה'].map((c,i)=>`<text x="${654-i*37}" y="118">${S.run.pcok[i]?c:'_'}</text>`).join('')}</g><path d="M530 76h60" stroke="#2c9c57" stroke-width="5"/>`,[498,42,202,158],done('pc'))}
+ ${hs('pc','מחשב',`<path d="M500 176h196v18H500z" fill="#a8adbf"/><rect x="505" y="48" width="186" height="122" rx="8" fill="#d9dce6"/><rect x="517" y="60" width="162" height="96" rx="4" fill="#0c2a1a"/><g font-size="26" font-weight="700" fill="#7dffb0" text-anchor="middle">${[...PASS].map((c,i)=>`<text x="${662-i*32}" y="118">${S.run.pcok[i]?c:'_'}</text>`).join('')}</g><path d="M530 76h60" stroke="#2c9c57" stroke-width="5"/>`,[498,42,202,158],done('pc'))}
  ${hs('printer','מדפסת',`<path d="M740 130h120v60H740z" fill="#a8adbf"/><path d="M758 96h84v34h-84z" fill="#fff"/><path d="M768 106h50M768 117h62" stroke="#a8adbf" stroke-width="4"/><path d="M750 165h100v10H750z" fill="#4a5068"/>`,[732,90,136,106])}
  <path d="M215 194h660v12H215z" fill="#6d5a9c"/>
  ${hs('plat','משטח שקילה וקופסאות',`<path d="M560 352h250l24 40H536z" fill="#ffb84d"/><path d="M536 392h298v12H536z" fill="#a8661c"/><text x="685" y="381" text-anchor="middle" font-size="25" font-weight="700" fill="#3a1f00" direction="rtl">2 ק״ג בדיוק</text>${[[590,302,'#d8374a'],[650,310,'#2f7fd6'],[712,298,'#2c9c57']].map(b=>`<path d="M${b[0]} ${b[1]}h48v${352-b[1]}h-48z" fill="${b[2]}"/><path d="M${b[0]+20} ${b[1]}h9v${352-b[1]}h-9z" fill="#fff" opacity=".45"/>`).join('')}`,[528,290,312,118],done('plat'))}
@@ -589,12 +590,12 @@ lev(){const E=[['קרח נמס בתוך צנצנת סגורה',0],['טבלייה
   wire(()=>{if(at.includes(null)){toast('צריך לכוון את כל הידיות');return}const bad=[0,1,2,3].filter(i=>at[i]!==E[i][1]);if(!bad.length)return win('lev','כל הידיות נכונות','במערכת סגורה המסה נשמרת. כשהכלי פתוח, גז או אדים יוצאים. החומר לא נעלם, הוא פשוט כבר לא על המאזניים.');
     miss('lev',bad.map(i=>E[i][0]+': '+T(at[i])).join(' · '),E.map(x=>x[0]+': '+T(x[1])).join(' · '),`${4-bad.length} מתוך 4 נכונות. שואלים כל פעם: האם משהו יכול לצאת החוצה?`)},'"אם אף אחד לא אכל מזה ושום דבר לא ברח, הכול עדיין שם. ככה זה גם בקערה שלי."')},
 pc(){const P=S.run.pc,ok=S.run.pcok,Q=P.map(p=>convHow(...p));modal(PN.pc,`<p>כל המרה נכונה חושפת אות בסיסמה.</p><div class="pw4" id="pw4"></div><div id="ps">${P.map((p,i)=>`<div class="nrow pcr"><b>${fmt(p[0])} ${p[1]} =</b><input class="tin num" data-i="${i}" id="p${i}" inputmode="decimal" autocomplete="off" aria-label="${fmt(p[0])} ${p[1]} ב${p[2]}" placeholder="?" ${ok[i]?`disabled value="${fmt(Q[i].a)}"`:''}><span>${p[2]}</span></div>`).join('')}</div>${tail('לבדוק')}`);
-  const draw=()=>{$('#pw4').innerHTML=[...'לוקה'].map((c,i)=>`<span class="${ok[i]?'on':''}">${ok[i]?c:'?'}</span>`).join('');P.forEach((_,i)=>{const e=$('#p'+i);if(ok[i]){e.disabled=true;e.classList.add('good')}})};draw();
-  const go=()=>{let got=0,bad=null;for(let i=0;i<4;i++){if(ok[i])continue;const e=$('#p'+i);if(!e.value.trim())continue;const v=readNum(e.value);if(v==null)return;const g=`${fmt(P[i][0])} ${P[i][1]} = ${fmt(v)} ${P[i][2]}`,rt=`${fmt(Q[i].a)} ${P[i][2]}`;if(same(v,Q[i].a)){ok[i]=1;got++;rec('pc',g,rt,true)}else{rec('pc',g,rt,false);bad=bad||[i,v]}}
+  const draw=()=>{$('#pw4').innerHTML=[...PASS].map((c,i)=>`<span class="${ok[i]?'on':''}">${ok[i]?c:'?'}</span>`).join('');P.forEach((_,i)=>{const e=$('#p'+i);if(ok[i]){e.disabled=true;e.classList.add('good')}})};draw();
+  const go=()=>{let got=0,bad=null;for(let i=0;i<P.length;i++){if(ok[i])continue;const e=$('#p'+i);if(!e.value.trim())continue;const v=readNum(e.value);if(v==null)return;const g=`${fmt(P[i][0])} ${P[i][1]} = ${fmt(v)} ${P[i][2]}`,rt=`${fmt(Q[i].a)} ${P[i][2]}`;if(same(v,Q[i].a)){ok[i]=1;got++;rec('pc',g,rt,true)}else{rec('pc',g,rt,false);bad=bad||[i,v]}}
     if(!got&&!bad){toast('כותבים מספר באחת השורות');return}persistS();draw();
-    if(ok.every(Boolean)){S.run.tries.pc=S.run.tries.pc||0;const c=recAnswer;return win('pc','הסיסמה: לוקה','הסיסמה היא "לוקה"! כופלים כשעוברים ליחידה קטנה, מחלקים כשעוברים ליחידה גדולה.')}
+    if(ok.every(Boolean)){S.run.tries.pc=S.run.tries.pc||0;const c=recAnswer;return win('pc','הסיסמה: '+PASS,'הסיסמה היא "'+PASS+'"! כופלים כשעוברים ליחידה קטנה, מחלקים כשעוברים ליחידה גדולה.')}
     if(bad){S.run.tries.pc++;persistS();SFX.soft();const[i,v]=bad,p=P[i];say1(`${got?'אות חדשה! ובשורה השנייה: ':pick(NEAR)+' '}${whyWrong({conv:p,a:Q[i].a},v)}${p[1]} היא יחידה ${Q[i].op==='×'?'גדולה':'קטנה'} מ${p[2]}, אז המספר צריך ${Q[i].op==='×'?'לגדול':'לקטון'}.`)}else{SFX.ok();say1('"אות חדשה! אני מתחילה לזהות את המילה הזאת."')}};
-  wire(go,'"ארבע אותיות. מעניין מי חשובה מספיק כדי להיות סיסמה."');$$('#ps input').forEach(e=>e.onkeydown=x=>{if(x.key==='Enter')go()})},
+  wire(go,'"חמש אותיות. מעניין איזו מילה מסתתרת פה."');$$('#ps input').forEach(e=>e.onkeydown=x=>{if(x.key==='Enter')go()})},
 plat(){const B=[['500 גר׳',500],['0.75 ק״ג',750],['1.25 ק״ג',1250],['900,000 מ״ג',900],['0.0003 טונה',300],['450 גר׳',450]],C2=['#d8374a','#2f7fd6','#2c9c57','#e0a313','#7d3f8c','#d86a1c'];let on=S.run.on||[];modal(PN.plat,`<p>המשטח נפתח רק כשיש עליו <b>2 ק״ג בדיוק</b>. בחרו קופסאות. יש יותר מפתרון אחד.</p><div class="bxs" id="bx"></div><p class="msg" id="bm"></p>${tail('להניח על המשטח')}`);
   const draw=()=>{$('#bx').innerHTML=B.map((b,i)=>`<button data-i="${i}" class="${on.includes(i)?'on':''}" aria-pressed="${on.includes(i)}" style="--c:${C2[i]}">${b[0]}</button>`).join('');$('#bm').textContent=on.length?`${on.length===1?'קופסה אחת':on.length+' קופסאות'} על המשטח`:'המשטח ריק';$$('#bx button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on=on.includes(i)?on.filter(x=>x!==i):[...on,i];S.run.on=on;persistS();SFX.click();draw()})};draw();
   wire(()=>{if(!on.length){toast('בוחרים לפחות קופסה אחת');return}const s=on.reduce((x,i)=>x+B[i][1],0),g=on.map(i=>B[i][0]).join(' + ');if(s===2000)return win('plat',g,`בגרמים: ${on.map(i=>fmt(B[i][1])).join(' + ')} = 2,000. קודם מעבירים לאותה יחידה, ואז מחברים.`);
@@ -694,6 +695,8 @@ save.name=S.name;save.sound=S.sound;
 if(S.run&&S.run.end)S.run=null;
 // מי שהתחיל בגרסה של שלושה חדרים שומר את המנעולים שכבר פתח
 if(S.run&&S.run.v!==2){const o=S.run,n=newRun();for(const k of['solved','tries','hl','hints','start','m','jug','cyl','fl','box','pc','pcok','mag','on'])if(o[k]!=null)n[k]=o[k];S.run=n;persistS()}
+// הסיסמה התארכה לחמש אותיות: משחק שמור מקבל המרה חמישית
+if(S.run&&S.run.pc.length<5){S.run.pc.push(PC5());S.run.pcok.push(S.run.solved.pc?1:0);persistS()}
 title();playSong('r1');if(location.hash==='#parents')openParent();
 </script>
 </body>
